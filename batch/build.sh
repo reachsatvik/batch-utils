@@ -2,5 +2,6 @@
 set -e
 cd "$(dirname "$0")"
 mkdir -p bin
-g++ -O2 -std=c++20 src/engine.cpp -o bin/engine
+g++ -O2 -std=c++17 src/engine.cpp -o bin/engine_walk
+g++ -O2 -std=c++17 src/engine_tri.cpp -o bin/engine_tri
 echo built
