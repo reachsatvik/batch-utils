@@ -15,17 +15,17 @@ while [ $(( $(date +%s) - START )) -lt $BUDGET ]; do
   [ $rem -lt 20 ] && break
   case $((i % 6)) in
     0)
-      timeout $((rem<60?rem+15:95)) python3 src/tri_driver.py --mode best --only work/sub.txt --secs 40 --jobs $JOBS --repeat 1 --variant-prob 0.7 --tag sh >> "$OUT/log.txt" 2>&1 ;;
+      timeout 200 python3 src/tri_driver.py --mode best --only work/sub.txt --secs 40 --jobs $JOBS --repeat 1 --variant-prob 0.7 --tag sh >> "$OUT/log.txt" 2>&1 ;;
     1)
-      timeout $((rem<80?rem+15:115)) python3 src/wj_driver.py --strategy anneal_seeded --rounds 900 --only work/sub.txt --jobs $JOBS --batch 2 --seeds-glob "work/archive_seeds/*.csv" --archive work/archive.jsonl --max-seeds 8 --tag sh >> "$OUT/log.txt" 2>&1 ;;
+      timeout 260 python3 src/wj_driver.py --strategy anneal_seeded --rounds 900 --only work/sub.txt --jobs $JOBS --batch 2 --seeds-glob "work/archive_seeds/*.csv" --archive work/archive.jsonl --max-seeds 8 --tag sh >> "$OUT/log.txt" 2>&1 ;;
     2)
-      timeout $((rem<70?rem+15:105)) python3 src/rw_driver.py --only work/sub.txt --secs 40 --jobs $JOBS --slack 2 --kick 6 --tag sh --banks "work/banks/*.csv" >> "$OUT/log.txt" 2>&1 ;;
+      timeout 200 python3 src/rw_driver.py --only work/sub.txt --secs 40 --jobs $JOBS --slack 2 --kick 6 --tag sh --banks "work/banks/*.csv" >> "$OUT/log.txt" 2>&1 ;;
     3)
-      timeout $((rem<60?rem+15:95)) python3 src/tri_driver.py --mode best --only work/sub.txt --secs 40 --jobs $JOBS --repeat 1 --variant-prob 0.8 --tag sh >> "$OUT/log.txt" 2>&1 ;;
+      timeout 200 python3 src/tri_driver.py --mode best --only work/sub.txt --secs 40 --jobs $JOBS --repeat 1 --variant-prob 0.8 --tag sh >> "$OUT/log.txt" 2>&1 ;;
     4)
-      timeout $((rem<80?rem+15:115)) python3 src/wj_driver.py --strategy anneal --rounds 900 --only work/sub.txt --jobs $JOBS --batch 2 --archive work/archive.jsonl --tag sh >> "$OUT/log.txt" 2>&1 ;;
+      timeout 260 python3 src/wj_driver.py --strategy anneal --rounds 900 --only work/sub.txt --jobs $JOBS --batch 2 --archive work/archive.jsonl --tag sh >> "$OUT/log.txt" 2>&1 ;;
     5)
-      timeout $((rem<60?rem+15:95)) python3 src/driver.py --rounds 1 --time 35 --jobs $JOBS --bin bin/opt3 --only work/sub.txt --extra "--helpers 1" --tag sh >> "$OUT/log.txt" 2>&1 ;;
+      timeout 200 python3 src/driver.py --rounds 1 --time 35 --jobs $JOBS --bin bin/opt3 --only work/sub.txt --extra "--helpers 1" --tag sh >> "$OUT/log.txt" 2>&1 ;;
   esac
   python3 export_wins.py vault "$OUT" "$WORKER" >> "$OUT/export.log" 2>&1 || true
   python3 - "$OUT" "$WORKER" "$i" <<'PY'
