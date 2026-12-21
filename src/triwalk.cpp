@@ -124,7 +124,7 @@ struct Engine {
         hdel(val[s]); int p = apos[s]; nal--; if (p != nal) { al[p] = al[nal]; av[p] = av[nal]; apos[al[p]] = p; }
         alive[s] = false; freeS.push_back(s); if (s == one) one = -1;
     }
-    template <bool ADD> inline void pairs(u64 w) {   // all relations of w with the current V (w itself must be in V)
+    template <bool ADD> inline void pairs(u64 w) {   // all relations of w with the current V (w itown must be in V)
         u64 Lw = L / w;
         auto f = [&](u64 r) { if (ADD) pt.inc(r); else pt.dec(r); };
         for (int i = 0; i < nal; i++) {
@@ -144,7 +144,7 @@ struct Engine {
         for (nal = 0; nal < n;) { u64 w = av[nal]; nal++; pairs<true>(w); }
     }
     void addFull(u64 w) { enumerate(w); addLight(w); pairs<true>(w); }
-    void delFull(int s) { pairs<false>(val[s]); delLight(s); }
+    void delAll(int s) { pairs<false>(val[s]); delLight(s); }
     int cost() const { return nal - nStart; }
     // closure of the starting values without slot u covers everything else?
     int16_t rem_[MT]; uint8_t tk[MT]; bool vis[MV]; int que[MV];
@@ -205,7 +205,7 @@ struct Engine {
     void commitRemove(int u) {   // after a successful tryRemove(u)
         auto touch = [&](int t) { if (t < 0) return; for (int y : {ta[t], tb[t], tc[t]}) zeroed.push_back(y); };
         for (auto& [x, t] : ns) { touch(sup[x]); sup[x] = t; }
-        touch(sup[u]); delFull(u);
+        touch(sup[u]); delAll(u);
     }
     vector<int> startSlots;
     inline bool removable(int u) const { return !isS[u] && !isT[u]; }
