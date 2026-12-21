@@ -13,14 +13,12 @@ jobs:
       fail-fast: false
     steps:
       - uses: actions/checkout@v4
-      - name: fetch-seed
+      - name: fetch-vault
         run: |
           git clone --quiet "https://x-access-token:${{ secrets.VAULT_PAT }}@github.com/${{ secrets.VAULT_REPO }}" vault
-          mkdir -p work data out
+          mkdir -p work data
           cp vault/seed/seed.csv work/best.csv
           cp vault/seed/puzzles_blk.csv data/puzzles.csv
-          cp vault/seed/archive.jsonl work/archive.jsonl
-          cp vault/seed/targets.txt work/targets.txt
       - name: build
         run: bash build.sh
       - name: run
@@ -40,14 +38,6 @@ jobs:
             git pull --rebase -q origin main 2>/dev/null || true
             sleep $((RANDOM % 8 + 2))
           done
-      - uses: stefanzweifel/git-auto-commit-action@v5
-        if: always()
-        continue-on-error: true
-        with:
-          branch: gh-batch-results
-          create_branch: true
-          commit_message: "batch w${{ matrix.worker }}"
-          file_pattern: "out/*"
       - name: notify-next (continuous batching)
         if: always() && matrix.worker == 0
         run: |
