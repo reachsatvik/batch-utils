@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        worker: [0,1,2,3,4]
+        worker: [0,1,2,3,4,5,6,7,8,9]
       fail-fast: false
     steps:
       - uses: actions/checkout@v4
@@ -23,7 +23,7 @@ jobs:
         run: bash build.sh
       - name: run
         run: |
-          timeout 1000 bash run_shift.sh 720 ${{ matrix.worker }} out || true
+          timeout 1700 bash run_shift.sh 1500 ${{ matrix.worker }} out || true
         continue-on-error: true
       - name: push wins to vault
         if: always()
